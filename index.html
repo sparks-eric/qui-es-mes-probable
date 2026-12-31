@@ -37,6 +37,7 @@ input{width:100%;min-width:0;background:transparent;border:2px solid var(--mut);
 .bar b,.bar span{position:relative}
 @keyframes g{from{transform:scaleX(0)}}
 .big{color:var(--acid);font-size:clamp(2.2rem,12vw,3.6rem);line-height:1;font-weight:800;text-transform:uppercase;overflow-wrap:anywhere}
+.big span{display:block;white-space:nowrap;overflow:hidden;padding:.08em 0}
 .center{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;text-align:center}
 </style>
 </head>
@@ -123,6 +124,8 @@ let repaint=()=>{};
 function view(html,acts={}){
   document.documentElement.lang=S.lang;document.title=t().title.join(' ');
   $.innerHTML=html;
+  // encongeix els noms llargs perquè no es parteixin
+  $.querySelectorAll('.big span').forEach(e=>{let px=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&px>10)e.style.fontSize=--px+'px'});
   $.onclick=e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)acts[b.dataset.a](b.dataset.v)};
 }
 const lang=l=>{S.lang=l;save();repaint()};
@@ -132,8 +135,9 @@ const card=(level,q)=>`<div class="card"><small>${t().levels[level]}</small><em>
 const header=(i,n,extra='')=>`<div class="between"><b class="mut">${t().round} ${i+1}/${n}${extra}</b><span><button class="small" data-a="swap">${S.lang==='ca'?'ES':'CA'}</button> <button class="small" data-a="quit">${t().quit}</button></span></div>`;
 const bars=items=>{const max=Math.max(...items.map(x=>x[1]));return items.filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(([p,n])=>`<div class="bar"><i style="width:${n/max*100}%"></i><b>${esc(p)}</b><span>${n}</span></div>`).join('')};
 const top1=items=>{const max=Math.max(...items.map(x=>x[1]));return items.filter(x=>x[1]===max).map(x=>x[0])};
-const verdict=items=>{const w=top1(items);return `<p>${w.length>1?t().tie:t().winner}</p><div class="big">${w.map(esc).join(' + ')}</div><p>${w.length>1?t().defendN:t().defend}</p>${bars(items)}`};
-const ranking=items=>`<h2>${t().final}</h2><div class="big">${top1(items).map(esc).join(' + ')}</div><p class="mut">${Math.max(...items.map(x=>x[1]))} ${t().votes}</p>${bars(items)}`;
+const names=l=>l.map(x=>`<span>${esc(x)}</span>`).join('');
+const verdict=items=>{const w=top1(items);return `<p>${w.length>1?t().tie:t().winner}</p><div class="big">${names(w)}</div><p>${w.length>1?t().defendN:t().defend}</p>${bars(items)}`};
+const ranking=items=>`<h2>${t().final}</h2><div class="big">${names(top1(items))}</div><p class="mut">${Math.max(...items.map(x=>x[1]))} ${t().votes}</p>${bars(items)}`;
 const whoList=pairs=>pairs.map(([a,b])=>`${esc(a)} → <b>${esc(b)}</b>`).join('<br>');
 
 /* ---------- Inici ---------- */
@@ -166,7 +170,7 @@ const localActs=a=>({...a,swap:()=>lang(S.lang==='ca'?'es':'ca'),quit:()=>{if(co
 function handover(){
   repaint=handover;
   const L=t();
-  view(`${header(G.i,G.deck.length)}<div class="center"><p>${L.pass}</p><div class="big">${esc(S.players[G.votes.length])}</div><p class="mut">${L.only}</p></div>
+  view(`${header(G.i,G.deck.length)}<div class="center"><p>${L.pass}</p><div class="big">${names([S.players[G.votes.length]])}</div><p class="mut">${L.only}</p></div>
   <button class="main" data-a="go">${L.iam}</button>`,localActs({go:voting}));
 }
 function voting(){
