@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121110">
+<title>Qui és més probable?</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121110;--ink:#f3efe6;--hot:#ff4a1c;--acid:#d9ff3f;--mut:#8d877c}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font-family:Syne,system-ui,sans-serif;min-height:100dvh}
+#app{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;gap:14px;padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom))}
+h1{font-size:clamp(2.2rem,12.5vw,3.8rem);line-height:.95;font-weight:800;text-transform:uppercase;letter-spacing:-.03em}
+h1 span{color:var(--hot);display:block}
+h2{font-size:1.8rem;line-height:1.12;font-weight:800;overflow-wrap:anywhere}
+p{line-height:1.45}.mut{color:var(--mut)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:transparent;border:2px solid var(--ink);border-radius:14px;padding:14px;font-weight:700}
+button:active{transform:scale(.97)}
+button.main{background:var(--hot);border-color:var(--hot);color:#121110;font-size:1.15rem;font-weight:800;text-transform:uppercase}
+button.on{background:var(--ink);color:var(--bg)}
+button.small{padding:6px 12px}
+button:disabled{opacity:.35;cursor:default}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.between{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid button{min-height:68px;overflow-wrap:anywhere}
+input{width:100%;min-width:0;background:transparent;border:2px solid var(--mut);border-radius:14px;padding:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips>*{padding:8px 14px;border-radius:99px;border:2px solid var(--ink);font-weight:700}
+.chips .done{background:var(--acid);border-color:var(--acid);color:var(--bg)}
+.card{background:var(--ink);color:var(--bg);border-radius:22px;padding:24px;transform:rotate(-1.2deg)}
+.card small{display:block;font-weight:800;color:#c2330d;margin-bottom:10px;text-transform:uppercase}
+.card em{display:block;font-style:normal;font-weight:700;margin-bottom:6px}
+.push{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.bar{position:relative;border:2px solid #35322d;border-radius:12px;padding:12px;overflow:hidden;display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--hot);opacity:.45;transform-origin:left;animation:g .7s ease-out}
+.bar b,.bar span{position:relative}
+@keyframes g{from{transform:scaleX(0)}}
+.big{color:var(--acid);font-size:clamp(2.2rem,12vw,3.6rem);line-height:1;font-weight:800;text-transform:uppercase;overflow-wrap:anywhere}
+.code{font-size:4rem;letter-spacing:.15em;text-align:center}
+#qr{align-self:center;background:#fff;padding:12px;border-radius:14px;line-height:0}#qr:empty{display:none}
+.center{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;text-align:center}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const FB='https://www.gstatic.com/firebasejs/13.5.1/';
+const T={
+ca:{title:["Qui és més","probable?"],stem:"Qui és més probable que…",tag:"El joc que delata els teus amics. Voteu en secret i que peti tot.",one:"Un sol mòbil",room:"Sala online",players:"Jugadors (de 3 a 12)",name:"El teu nom",pname:"Nom",add:"Afegir",level:"Nivell",levels:["Suau","Picant","Sense filtres"],rounds:"Rondes",start:"Començar",pass:"Passa el mòbil a",only:"Que ningú més miri la pantalla.",iam:"Soc jo",vote:"Vota en secret",self:"Et pots votar a tu mateix.",ready:"Tots heu votat",show:"Destapar",winner:"El grup assenyala",tie:"Empat! Us assenyalen a",defend:"Té 30 segons per defensar-se.",defendN:"Teniu 30 segons per defensar-vos.",who:"Veure qui ha votat qui",next:"Següent ronda",end:"Veure el resultat final",final:"El rànquing de la vergonya",again:"Tornar a jugar",quit:"Sortir",quitQ:"Segur que vols sortir de la partida?",quitHost:"Ets l'amfitrió: si surts, la partida s'atura. Segur?",round:"Ronda",votes:"vots",dup:"Aquest nom ja hi és",adult:"Preguntes pensades per a adults. Ningú està obligat a explicar res.",create:"Crear sala",join:"Entrar",code:"Codi de la sala",or:"o entra en una sala",nocfg:"La sala online encara no està activada. Falta la configuració de Firebase (mira el README).",noname:"Escriu el teu nom",noroom:"Aquesta sala no existeix",full:"La sala és plena (12)",err:"No s'ha pogut connectar. Revisa la connexió i torna-ho a provar.",share:"Compartir enllaç",copied:"Enllaç copiat",inroom:"A la sala",need:"Calen 3 jugadors com a mínim",waithost:"Esperant que l'amfitrió comenci…",voted:"Vot enviat. Esperant la resta…",waitshow:"Esperant que l'amfitrió destapi…",waitnext:"Esperant la següent ronda…",force:"Destapar ja",kick:"Toca un nom per treure'l"},
+es:{title:["¿Quién es más","probable?"],stem:"¿Quién es más probable que…",tag:"El juego que delata a tus amigos. Votad en secreto y que arda todo.",one:"Un solo móvil",room:"Sala online",players:"Jugadores (de 3 a 12)",name:"Tu nombre",pname:"Nombre",add:"Añadir",level:"Nivel",levels:["Suave","Picante","Sin filtros"],rounds:"Rondas",start:"Empezar",pass:"Pasa el móvil a",only:"Que nadie más mire la pantalla.",iam:"Soy yo",vote:"Vota en secreto",self:"Puedes votarte a ti mismo.",ready:"Todos habéis votado",show:"Destapar",winner:"El grupo señala a",tie:"¡Empate! Os señalan a",defend:"Tiene 30 segundos para defenderse.",defendN:"Tenéis 30 segundos para defenderos.",who:"Ver quién ha votado a quién",next:"Siguiente ronda",end:"Ver el resultado final",final:"El ranking de la vergüenza",again:"Volver a jugar",quit:"Salir",quitQ:"¿Seguro que quieres salir de la partida?",quitHost:"Eres el anfitrión: si sales, la partida se para. ¿Seguro?",round:"Ronda",votes:"votos",dup:"Ese nombre ya está",adult:"Preguntas pensadas para adultos. Nadie está obligado a contar nada.",create:"Crear sala",join:"Entrar",code:"Código de la sala",or:"o entra en una sala",nocfg:"La sala online todavía no está activada. Falta la configuración de Firebase (mira el README).",noname:"Escribe tu nombre",noroom:"Esa sala no existe",full:"La sala está llena (12)",err:"No se ha podido conectar. Revisa la conexión y vuelve a probar.",share:"Compartir enlace",copied:"Enlace copiado",inroom:"En la sala",need:"Hacen falta 3 jugadores como mínimo",waithost:"Esperando a que el anfitrión empiece…",voted:"Voto enviado. Esperando al resto…",waitshow:"Esperando a que el anfitrión destape…",waitnext:"Esperando la siguiente ronda…",force:"Destapar ya",kick:"Toca un nombre para quitarlo"}};
+
+// Cada pregunta: [català, castellà]. Completa "Qui és més probable que…"
+const Q=[[
+["arribi tard i digui que ja està arribant?","llegue tarde y diga que ya está llegando?"],
+["duri menys en una apocalipsi zombi?","dure menos en un apocalipsis zombi?"],
+["faci veure que ha vist una peli que no ha vist mai?","finja haber visto una peli que nunca ha visto?"],
+["s'adormi primer en una festa?","se duerma primero en una fiesta?"],
+["contesti un missatge tres dies després?","conteste un mensaje tres días después?"],
+["es faci famós per la raó més absurda?","se haga famoso por el motivo más absurdo?"],
+["plori amb un anunci?","llore con un anuncio?"],
+["demani el mateix menjar a domicili tres cops en una setmana?","pida la misma comida a domicilio tres veces en una semana?"],
+["perdi les claus, el mòbil i la dignitat en una sola nit?","pierda las llaves, el móvil y la dignidad en una sola noche?"],
+["parli amb els animals com si li contestessin?","hable con los animales como si le contestaran?"],
+["regali una cosa que li havien regalat?","regale algo que le habían regalado?"],
+["digui «només una» i acabi tancant el bar?","diga «solo una» y acabe cerrando el bar?"],
+["acabi a comissaria per un malentès?","acabe en comisaría por un malentendido?"],
+["es cregui millor cuiner del que és?","se crea mejor cocinero de lo que es?"],
+["tingui més captures de pantalla comprometedores?","tenga más capturas de pantalla comprometedoras?"],
+["saludi algú que no l'estava saludant?","salude a alguien que no le estaba saludando?"],
+["cancel·li un pla amb l'excusa més creativa?","cancele un plan con la excusa más creativa?"],
+["es gasti un premi de loteria en una setmana?","se gaste un premio de lotería en una semana?"],
+["discuteixi amb el GPS?","discuta con el GPS?"],
+["canti pitjor però amb més convicció?","cante peor pero con más convicción?"]
+],[
+["estalquegi la seva ex aquesta mateixa setmana?","stalkee a su ex esta misma semana?"],
+["enviï un missatge a la persona de qui està parlant?","envíe un mensaje a la persona de la que está hablando?"],
+["faci un petó a algú i no en recordi el nom?","bese a alguien y no recuerde su nombre?"],
+["menteixi sobre on és per no quedar amb algú d'aquí?","mienta sobre dónde está para no quedar con alguien de aquí?"],
+["tingui un grup de WhatsApp només per criticar?","tenga un grupo de WhatsApp solo para criticar?"],
+["s'hagi pillat d'algú d'aquesta sala?","se haya pillado de alguien de esta sala?"],
+["enviï un àudio a la seva ex a les quatre del matí?","envíe un audio a su ex a las cuatro de la mañana?"],
+["faci ghosting sense cap remordiment?","haga ghosting sin ningún remordimiento?"],
+["xafardegi el mòbil d'algú d'amagat?","cotillee el móvil de alguien a escondidas?"],
+["lligui molt més del que admet?","ligue mucho más de lo que admite?"],
+["tingui la cita més desastrosa?","tenga la cita más desastrosa?"],
+["torni amb la seva ex sabent que és mala idea?","vuelva con su ex sabiendo que es mala idea?"],
+["expliqui un secret que havia jurat guardar?","cuente un secreto que había jurado guardar?"],
+["acumuli més matxs sense contestar?","acumule más matches sin contestar?"],
+["faci veure que dorm per evitar una conversa?","finja dormir para evitar una conversación?"],
+["s'enrotlli amb algú i després faci com si res?","se líe con alguien y luego haga como si nada?"],
+["critiqui les parelles dels altres i tingui el pitjor gust?","critique las parejas de los demás y tenga el peor gusto?"],
+["acabi plorant al lavabo en una festa?","acabe llorando en el baño en una fiesta?"],
+["faci like sense voler a una foto de fa cinc anys?","dé like sin querer a una foto de hace cinco años?"],
+["es posi gelós i ho dissimuli fatal?","se ponga celoso y lo disimule fatal?"]
+],[
+["tingui l'anècdota sexual més surrealista?","tenga la anécdota sexual más surrealista?"],
+["enviï la foto més pujada de to?","envíe la foto más subida de tono?"],
+["ho faci al lloc més arriscat?","lo haga en el sitio más arriesgado?"],
+["fingeixi un orgasme?","finja un orgasmo?"],
+["tingui la llista de rotllos més llarga?","tenga la lista de rollos más larga?"],
+["s'emboliqui amb l'ex d'un amic?","se líe con el ex de un amigo?"],
+["pensi en algú d'aquesta sala quan no toca?","piense en alguien de esta sala cuando no toca?"],
+["digui que sí a un trio sense pensar-s'ho gaire?","diga que sí a un trío sin pensárselo mucho?"],
+["sigui enxampat en plena feina?","sea pillado en plena faena?"],
+["tingui la joguina més interessant al calaix?","tenga el juguete más interesante en el cajón?"],
+["s'escapi d'una casa aliena al matí sense fer soroll?","se escape de una casa ajena por la mañana sin hacer ruido?"],
+["porti dos rotllos alhora sense que se sàpiga?","lleve dos rollos a la vez sin que se sepa?"],
+["sigui molt més salvatge del que sembla?","sea mucho más salvaje de lo que parece?"],
+["tingui un somni eròtic amb algú d'aquí?","tenga un sueño erótico con alguien de aquí?"],
+["digui el nom equivocat en el pitjor moment?","diga el nombre equivocado en el peor momento?"],
+["se'n vagi amb algú després de cinc minuts de conversa?","se vaya con alguien tras cinco minutos de charla?"]
+]];
+
+const $=document.getElementById('app');
+const load=()=>{try{return JSON.parse(localStorage.getItem('qemp'))||{}}catch(e){return{}}};
+const saved=load();
+const S={lang:saved.lang||((navigator.language||'').startsWith('es')?'es':'ca'),players:saved.players||[],level:saved.level??1,rounds:saved.rounds||10,me:saved.me||'',mode:saved.mode||'one'};
+const save=()=>{try{localStorage.setItem('qemp',JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const t=()=>T[S.lang];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const deck=()=>shuffle(Q[S.level].map((_,i)=>i)).slice(0,S.rounds);
+
+let repaint=()=>{};
+function view(html,acts={}){
+  document.documentElement.lang=S.lang;document.title=t().title.join(' ');
+  $.innerHTML=html;
+  $.onclick=e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)acts[b.dataset.a](b.dataset.v)};
+}
+const lang=l=>{S.lang=l;save();repaint()};
+const opts=(a,list,cur)=>`<div class="row">${list.map(([v,x])=>`<button data-a="${a}" data-v="${v}" class="${String(cur)===String(v)?'on':''}">${x}</button>`).join('')}</div>`;
+const settings=()=>`<b>${t().level}</b>${opts('level',t().levels.map((x,i)=>[i,x]),S.level)}<b>${t().rounds}</b>${opts('rounds',[5,10,15].map(x=>[x,x]),S.rounds)}`;
+const card=(level,q)=>`<div class="card"><small>${t().levels[level]}</small><em>${t().stem}</em><h2>…${Q[level][q][S.lang==='ca'?0:1]}</h2></div>`;
+const header=(i,n,extra='')=>`<div class="between"><b class="mut">${t().round} ${i+1}/${n}${extra}</b><span><button class="small" data-a="swap">${S.lang==='ca'?'ES':'CA'}</button> <button class="small" data-a="quit">${t().quit}</button></span></div>`;
+const bars=items=>{const max=Math.max(...items.map(x=>x[1]));return items.filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(([p,n])=>`<div class="bar"><i style="width:${n/max*100}%"></i><b>${esc(p)}</b><span>${n}</span></div>`).join('')};
+const top1=items=>{const max=Math.max(...items.map(x=>x[1]));return items.filter(x=>x[1]===max).map(x=>x[0])};
+const verdict=items=>{const w=top1(items);return `<p>${w.length>1?t().tie:t().winner}</p><div class="big">${w.map(esc).join(' + ')}</div><p>${w.length>1?t().defendN:t().defend}</p>${bars(items)}`};
+const ranking=items=>`<h2>${t().final}</h2><div class="big">${top1(items).map(esc).join(' + ')}</div><p class="mut">${Math.max(...items.map(x=>x[1]))} ${t().votes}</p>${bars(items)}`;
+const whoList=pairs=>pairs.map(([a,b])=>`${esc(a)} → <b>${esc(b)}</b>`).join('<br>');
+
+/* ---------- Inici ---------- */
+let msg='';
+function home(){
+  repaint=home;
+  const L=t(),invite=new URLSearchParams(location.search).get('sala');
+  if(invite)S.mode='room';
+  const head=`${opts('lang',[['ca','Català'],['es','Castellano']],S.lang)}
+  <h1>${L.title[0]}<span>${L.title[1]}</span></h1><p>${L.tag}</p>
+  ${opts('mode',[['one',L.one],['room',L.room]],S.mode)}`;
+  const err=msg?`<p style="color:var(--acid)">${L[msg]}</p>`:'';
+  const acts={lang,mode:m=>{S.mode=m;msg='';if(m==='one')history.replaceState(0,'',location.pathname);save();home()},level:v=>{S.level=+v;save();home()},rounds:v=>{S.rounds=+v;save();home()}};
+  if(S.mode==='one'){
+    view(`${head}<b>${L.players}</b>
+    <form class="row" id="f"><input id="n" maxlength="14" placeholder="${L.pname}" autocomplete="off"><button style="flex:0 0 auto">${L.add}</button></form>${err}
+    <div class="chips">${S.players.map((p,i)=>`<button data-a="del" data-v="${i}">${esc(p)} ✕</button>`).join('')}</div>
+    ${settings()}<div class="push"><button class="main" data-a="start" ${S.players.length<3?'disabled':''}>${L.start}</button><p class="mut">${L.adult}</p></div>`,
+    {...acts,del:v=>{S.players.splice(+v,1);save();home()},start:startLocal});
+    document.getElementById('f').onsubmit=e=>{
+      e.preventDefault();
+      const v=document.getElementById('n').value.trim();
+      if(!v||S.players.length>=12)return;
+      if(S.players.some(p=>p.toLowerCase()===v.toLowerCase())){msg='dup';return home()}
+      msg='';S.players.push(v);save();home();document.getElementById('n').focus();
+    };
+  }else if(!window.FIREBASE_CONFIG){
+    view(`${head}<p style="color:var(--acid)">${L.nocfg}</p>`,acts);
+  }else{
+    view(`${head}<input id="me" maxlength="14" placeholder="${L.name}" value="${esc(S.me)}" autocomplete="off">${err}
+    ${invite?'':`${settings()}<button class="main" data-a="create">${L.create}</button><p class="mut">${L.or}</p>`}
+    <div class="row"><input id="c" maxlength="4" placeholder="${L.code}" value="${esc(invite||'')}" autocapitalize="characters" autocomplete="off"><button class="${invite?'main':''}" data-a="join">${L.join}</button></div>
+    <p class="mut">${L.adult}</p>`,
+    {...acts,create:()=>enter(null),join:()=>enter(document.getElementById('c').value.trim().toUpperCase())});
+    document.getElementById('me').oninput=e=>{S.me=e.target.value;save()};
+  }
+}
+
+/* ---------- Un sol mòbil ---------- */
+let G;
+function startLocal(){G={deck:deck(),i:0,total:S.players.map(()=>0)};round()}
+function round(){G.votes=[];handover()}
+const localActs=a=>({...a,swap:()=>lang(S.lang==='ca'?'es':'ca'),quit:()=>{if(confirm(t().quitQ))home()}});
+function handover(){
+  repaint=handover;
+  const L=t();
+  view(`${header(G.i,G.deck.length)}<div class="center"><p>${L.pass}</p><div class="big">${esc(S.players[G.votes.length])}</div><p class="mut">${L.only}</p></div>
+  <button class="main" data-a="go">${L.iam}</button>`,localActs({go:voting}));
+}
+function voting(){
+  repaint=voting;
+  const L=t();
+  view(`${header(G.i,G.deck.length)}${card(S.level,G.deck[G.i])}<p><b>${L.vote}, ${esc(S.players[G.votes.length])}.</b> <span class="mut">${L.self}</span></p>
+  <div class="grid">${S.players.map((p,i)=>`<button data-a="v" data-v="${i}">${esc(p)}</button>`).join('')}</div>`,
+  localActs({v:i=>{G.votes.push(+i);G.votes.length<S.players.length?handover():suspense()}}));
+}
+function suspense(){
+  repaint=suspense;
+  view(`${header(G.i,G.deck.length)}<div class="center"><div class="big">${t().ready}</div></div>${card(S.level,G.deck[G.i])}
+  <button class="main" data-a="s">${t().show}</button>`,localActs({s:()=>{if(navigator.vibrate)navigator.vibrate([80,60,200]);results()}}));
+}
+function results(){
+  repaint=results;
+  const L=t(),items=S.players.map((p,i)=>[p,G.votes.filter(v=>v===i).length]),last=G.i===G.deck.length-1;
+  view(`${header(G.i,G.deck.length)}${card(S.level,G.deck[G.i])}${verdict(items)}<div id="who" class="mut"></div>
+  <div class="push"><button data-a="who">${L.who}</button><button class="main" data-a="n">${last?L.end:L.next}</button></div>`,
+  localActs({who:()=>document.getElementById('who').innerHTML=whoList(G.votes.map((v,i)=>[S.players[i],S.players[v]])),
+    n:()=>{items.forEach((x,i)=>G.total[i]+=x[1]);if(last)return final();G.i++;round()}}));
+}
+function final(){
+  repaint=final;
+  view(`${ranking(S.players.map((p,i)=>[p,G.total[i]]))}<div class="push"><button class="main" data-a="a">${t().again}</button></div>`,{a:home});
+}
+
+/* ---------- Sala online ---------- */
+let fb,R;
+async function connect(){
+  if(fb)return fb;
+  const [A,U,D]=await Promise.all(['firebase-app.js','firebase-auth.js','firebase-database.js'].map(f=>import(FB+f)));
+  const app=A.initializeApp(window.FIREBASE_CONFIG),db=D.getDatabase(app);
+  const {user}=await U.signInAnonymously(U.getAuth(app));
+  const r=p=>p?D.ref(db,p):D.ref(db);
+  return fb={uid:user.uid,now:D.serverTimestamp,
+    get:async p=>(await D.get(r(p))).val(),
+    update:o=>D.update(r(),o),
+    on:(p,cb)=>D.onValue(r(p),s=>cb(s.val()),e=>console.warn(p,e.message))};
+}
+let busy=false;
+async function enter(code){
+  if(busy)return;
+  const name=S.me.trim();
+  if(!name){msg='noname';return home()}
+  busy=true;msg='';
+  try{
+    const net=await connect();
+    if(code===null){
+      const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ';
+      do{code=Array.from({length:4},()=>ABC[Math.random()*ABC.length|0]).join('')}while(await net.get(`rooms/${code}/host`));
+      const p=`rooms/${code}/`;
+      await net.update({[p+'host']:net.uid,[p+'players/'+net.uid]:{name,at:net.now()},[p+'state']:{phase:'lobby',game:0,level:S.level}});
+    }else{
+      if(!/^[A-Z]{4}$/.test(code)||!await net.get(`rooms/${code}/host`)){msg='noroom';return home()}
+      const players=await net.get(`rooms/${code}/players`)||{};
+      if(!players[net.uid]){
+        const list=Object.values(players);
+        if(list.length>=12){msg='full';return home()}
+        if(list.some(p=>p.name.toLowerCase()===name.toLowerCase())){msg='dup';return home()}
+        await net.update({[`rooms/${code}/players/${net.uid}`]:{name,at:net.now()}});
+      }
+    }
+    await openRoom(code);
+  }catch(e){console.error(e);msg='err';home()}
+  finally{busy=false}
+}
+async function openRoom(code){
+  const net=await connect(),p=`rooms/${code}/`;
+  R={code,p,host:await net.get(p+'host'),players:{},state:null,done:{},votes:null,rk:null,vrk:null,subs:[],offs:[],sent:null,who:false,joined:false};
+  history.replaceState(0,'','?sala='+code);
+  const me=R;
+  me.subs.push(net.on(p+'players',v=>{if(R!==me)return;me.players=v||{};
+    if(me.players[net.uid])me.joined=true;else if(me.joined)return leave(false);
+    paint()}));
+  me.subs.push(net.on(p+'state',v=>{if(R!==me)return;me.state=v;follow();paint()}));
+}
+// Subscriu als vots de la ronda actual
+function follow(){
+  const me=R,s=me.state;if(!s)return;
+  if(s.rk&&s.rk!==me.rk){
+    me.offs.forEach(f=>f());me.offs=[];me.rk=s.rk;me.done={};me.votes=null;me.vrk=null;me.who=false;
+    me.offs.push(fb.on(me.p+'done/'+s.rk,v=>{if(R===me&&me.rk===s.rk){me.done=v||{};paint()}}));
+  }
+  if(s.phase==='reveal'&&me.vrk!==s.rk){
+    me.vrk=s.rk;if(navigator.vibrate)navigator.vibrate([80,60,200]);
+    me.offs.push(fb.on(me.p+'votes/'+s.rk,v=>{if(R===me&&me.rk===s.rk){me.votes=v||{};paint()}}));
+  }
+}
+async function leave(remove=true){
+  const me=R;R=null;
+  [...me.subs,...me.offs].forEach(f=>f());
+  history.replaceState(0,'',location.pathname);
+  home();
+  if(remove&&me.host!==fb.uid)await fb.update({[me.p+'players/'+fb.uid]:null}).catch(()=>{});
+}
+const roster=()=>Object.entries(R.players).sort((a,b)=>a[1].at-b[1].at).map(([id,p])=>[id,p.name]);
+const nameOf=id=>R.players[id]?.name||'?';
+const write=o=>fb.update(Object.fromEntries(Object.entries(o).map(([k,v])=>[R.p+k,v]))).catch(e=>{console.error(e);alert(t().err)});
+function newGame(){
+  const game=(R.state.game||0)+1;
+  write({state:{phase:'vote',game,i:0,rk:game+'-0',level:S.level,deck:deck()}});
+}
+function paint(){
+  const me=R,s=me&&me.state;if(!s)return;
+  repaint=paint;
+  const L=t(),host=me.host===fb.uid,list=roster();
+  const acts={swap:()=>lang(S.lang==='ca'?'es':'ca'),quit:()=>{if(confirm(host?L.quitHost:L.quitQ))leave()}};
+  const counts=()=>{const v=Object.values(me.votes||{});return list.map(([id,n])=>[n,v.filter(x=>x===id).length])};
+  if(s.phase==='lobby'){
+    const url=location.origin+location.pathname+'?sala='+me.code;
+    view(`<div class="between"><b class="mut">${L.code}</b><span><button class="small" data-a="swap">${S.lang==='ca'?'ES':'CA'}</button> <button class="small" data-a="quit">${L.quit}</button></span></div>
+    <div class="big code">${me.code}</div><div id="qr"></div><button data-a="share">${L.share}</button>
+    <b>${L.inroom} (${list.length}/12)</b><div class="chips">${list.map(([id,n])=>host&&id!==fb.uid?`<button data-a="kick" data-v="${id}">${esc(n)} ✕</button>`:`<span>${esc(n)}</span>`).join('')}</div>
+    ${host?settings():''}
+    <div class="push">${host?`<button class="main" data-a="start" ${list.length<3?'disabled':''}>${L.start}</button>${list.length<3?`<p class="mut">${L.need}</p>`:''}`:`<p>${L.waithost}</p>`}</div>`,
+    {...acts,
+      share:async()=>{try{if(navigator.share)await navigator.share({url,title:L.title.join(' ')});else{await navigator.clipboard.writeText(url);alert(L.copied)}}catch(e){}},
+      kick:id=>write({['players/'+id]:null}),
+      level:v=>{S.level=+v;save();write({'state':{...s,level:S.level}});paint()},
+      rounds:v=>{S.rounds=+v;save();paint()},
+      start:newGame});
+    if(window.QRCode)new QRCode(document.getElementById('qr'),{text:url,width:160,height:160});
+    return;
+  }
+  if(s.phase==='final'){
+    view(`${ranking(list.map(([id,n])=>[n,(s.totals||{})[id]||0]))}<div class="push">${host?`<button class="main" data-a="a">${L.again}</button>`:`<p>${L.waithost}</p>`}<button data-a="quit">${L.quit}</button></div>`,
+    {...acts,a:()=>write({state:{phase:'lobby',game:s.game,level:s.level}})});
+    return;
+  }
+  const n=s.deck.length,last=s.i===n-1,head=header(s.i,n,' · '+me.code),q=card(s.level,s.deck[s.i]);
+  if(s.phase==='vote'){
+    const voted=me.done[fb.uid]||me.sent===s.rk,num=list.filter(([id])=>me.done[id]).length;
+    view(`${head}${q}
+    ${voted?`<div class="center"><p>${L.voted}</p></div>`:`<p><b>${L.vote}.</b> <span class="mut">${L.self}</span></p><div class="grid">${list.map(([id,x])=>`<button data-a="v" data-v="${id}">${esc(x)}</button>`).join('')}</div>`}
+    <div class="chips">${list.map(([id,x])=>`<span class="${me.done[id]?'done':''}">${esc(x)}</span>`).join('')}</div>
+    <div class="push">${host?`<button class="${num===list.length?'main':''}" data-a="show" ${num?'':'disabled'}>${num===list.length?L.show:L.force} (${num}/${list.length})</button>`:''}</div>`,
+    {...acts,
+      v:id=>{me.sent=s.rk;write({[`votes/${s.rk}/${fb.uid}`]:id,[`done/${s.rk}/${fb.uid}`]:true});paint()},
+      show:()=>write({'state':{...s,phase:'reveal'}})});
+    return;
+  }
+  if(!me.votes){view(`${head}${q}`,acts);return}
+  const items=counts(),pairs=Object.entries(me.votes).map(([a,b])=>[nameOf(a),nameOf(b)]);
+  view(`${head}${q}${verdict(items)}<div class="mut">${me.who?whoList(pairs):''}</div>
+  <div class="push"><button data-a="who">${L.who}</button>${host?`<button class="main" data-a="n">${last?L.end:L.next}</button>`:`<p>${L.waitnext}</p>`}</div>`,
+  {...acts,who:()=>{me.who=true;paint()},
+    n:()=>{
+      const totals={...(s.totals||{})};
+      Object.values(me.votes).forEach(id=>totals[id]=(totals[id]||0)+1);
+      write({state:last?{...s,phase:'final',totals}:{...s,phase:'vote',i:s.i+1,rk:s.game+'-'+(s.i+1),totals}});
+    }});
+}
+
+/* ---------- Arrencada ---------- */
+home();
+(async()=>{
+  const code=(new URLSearchParams(location.search).get('sala')||'').toUpperCase();
+  if(!window.FIREBASE_CONFIG||!/^[A-Z]{4}$/.test(code))return;
+  try{const net=await connect();if(await net.get(`rooms/${code}/players/${net.uid}`))await openRoom(code)}catch(e){console.error(e)}
+})();
+</script>
+</body>
+</html>
