@@ -11,7 +11,7 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--ink);font-family:Syne,system-ui,sans-serif;min-height:100dvh}
 #app{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;gap:14px;padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom))}
-h1{font-size:clamp(2.2rem,12.5vw,3.8rem);line-height:.95;font-weight:800;text-transform:uppercase;letter-spacing:-.03em}
+h1{font-size:calc((min(100vw,480px) - 36px) / 10.4);line-height:.95;font-weight:800;text-transform:uppercase;letter-spacing:-.03em}
 h1 span{color:var(--hot);display:block}
 h2{font-size:1.8rem;line-height:1.12;font-weight:800;overflow-wrap:anywhere}
 p{line-height:1.45}.mut{color:var(--mut)}
