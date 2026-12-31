@@ -28,7 +28,6 @@ button:disabled{opacity:.35;cursor:default}
 .grid button{min-height:68px;overflow-wrap:anywhere}
 input{width:100%;min-width:0;background:transparent;border:2px solid var(--mut);border-radius:14px;padding:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips>*{padding:8px 14px;border-radius:99px;border:2px solid var(--ink);font-weight:700}
-.chips .done{background:var(--acid);border-color:var(--acid);color:var(--bg)}
 .card{background:var(--ink);color:var(--bg);border-radius:22px;padding:24px;transform:rotate(-1.2deg)}
 .card small{display:block;font-weight:800;color:#c2330d;margin-bottom:10px;text-transform:uppercase}
 .card em{display:block;font-style:normal;font-weight:700;margin-bottom:6px}
@@ -38,20 +37,15 @@ input{width:100%;min-width:0;background:transparent;border:2px solid var(--mut);
 .bar b,.bar span{position:relative}
 @keyframes g{from{transform:scaleX(0)}}
 .big{color:var(--acid);font-size:clamp(2.2rem,12vw,3.6rem);line-height:1;font-weight:800;text-transform:uppercase;overflow-wrap:anywhere}
-.code{font-size:4rem;letter-spacing:.15em;text-align:center}
-#qr{align-self:center;background:#fff;padding:12px;border-radius:14px;line-height:0}#qr:empty{display:none}
 .center{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;text-align:center}
 </style>
 </head>
 <body>
 <main id="app"></main>
-<script src="config.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
-const FB='https://www.gstatic.com/firebasejs/13.5.1/';
 const T={
-ca:{title:["Qui és més","probable?"],stem:"Qui és més probable que…",tag:"El joc que delata els teus amics. Voteu en secret i que peti tot.",one:"Un sol mòbil",room:"Sala online",players:"Jugadors (de 3 a 12)",name:"El teu nom",pname:"Nom",add:"Afegir",level:"Nivell",levels:["Suau","Picant","Sense filtres"],rounds:"Rondes",start:"Començar",pass:"Passa el mòbil a",only:"Que ningú més miri la pantalla.",iam:"Soc jo",vote:"Vota en secret",self:"Et pots votar a tu mateix.",ready:"Tots heu votat",show:"Destapar",winner:"El grup assenyala",tie:"Empat! Us assenyalen a",defend:"Té 30 segons per defensar-se.",defendN:"Teniu 30 segons per defensar-vos.",who:"Veure qui ha votat qui",next:"Següent ronda",end:"Veure el resultat final",final:"El rànquing de la vergonya",again:"Tornar a jugar",quit:"Sortir",quitQ:"Segur que vols sortir de la partida?",quitHost:"Ets l'amfitrió: si surts, la partida s'atura. Segur?",round:"Ronda",votes:"vots",dup:"Aquest nom ja hi és",adult:"Preguntes pensades per a adults. Ningú està obligat a explicar res.",create:"Crear sala",join:"Entrar",code:"Codi de la sala",or:"o entra en una sala",nocfg:"La sala online encara no està activada. Falta la configuració de Firebase (mira el README).",noname:"Escriu el teu nom",noroom:"Aquesta sala no existeix",full:"La sala és plena (12)",err:"No s'ha pogut connectar. Revisa la connexió i torna-ho a provar.",share:"Compartir enllaç",copied:"Enllaç copiat",inroom:"A la sala",need:"Calen 3 jugadors com a mínim",waithost:"Esperant que l'amfitrió comenci…",voted:"Vot enviat. Esperant la resta…",waitshow:"Esperant que l'amfitrió destapi…",waitnext:"Esperant la següent ronda…",force:"Destapar ja",kick:"Toca un nom per treure'l"},
-es:{title:["¿Quién es más","probable?"],stem:"¿Quién es más probable que…",tag:"El juego que delata a tus amigos. Votad en secreto y que arda todo.",one:"Un solo móvil",room:"Sala online",players:"Jugadores (de 3 a 12)",name:"Tu nombre",pname:"Nombre",add:"Añadir",level:"Nivel",levels:["Suave","Picante","Sin filtros"],rounds:"Rondas",start:"Empezar",pass:"Pasa el móvil a",only:"Que nadie más mire la pantalla.",iam:"Soy yo",vote:"Vota en secreto",self:"Puedes votarte a ti mismo.",ready:"Todos habéis votado",show:"Destapar",winner:"El grupo señala a",tie:"¡Empate! Os señalan a",defend:"Tiene 30 segundos para defenderse.",defendN:"Tenéis 30 segundos para defenderos.",who:"Ver quién ha votado a quién",next:"Siguiente ronda",end:"Ver el resultado final",final:"El ranking de la vergüenza",again:"Volver a jugar",quit:"Salir",quitQ:"¿Seguro que quieres salir de la partida?",quitHost:"Eres el anfitrión: si sales, la partida se para. ¿Seguro?",round:"Ronda",votes:"votos",dup:"Ese nombre ya está",adult:"Preguntas pensadas para adultos. Nadie está obligado a contar nada.",create:"Crear sala",join:"Entrar",code:"Código de la sala",or:"o entra en una sala",nocfg:"La sala online todavía no está activada. Falta la configuración de Firebase (mira el README).",noname:"Escribe tu nombre",noroom:"Esa sala no existe",full:"La sala está llena (12)",err:"No se ha podido conectar. Revisa la conexión y vuelve a probar.",share:"Compartir enlace",copied:"Enlace copiado",inroom:"En la sala",need:"Hacen falta 3 jugadores como mínimo",waithost:"Esperando a que el anfitrión empiece…",voted:"Voto enviado. Esperando al resto…",waitshow:"Esperando a que el anfitrión destape…",waitnext:"Esperando la siguiente ronda…",force:"Destapar ya",kick:"Toca un nombre para quitarlo"}};
+ca:{title:["Qui és més","probable?"],stem:"Qui és més probable que…",tag:"El joc que delata els teus amics. Passeu-vos el mòbil, voteu en secret i que peti tot.",players:"Jugadors (de 3 a 12)",pname:"Nom",add:"Afegir",level:"Nivell",levels:["Suau","Picant","Sense filtres"],rounds:"Rondes",start:"Començar",pass:"Passa el mòbil a",only:"Que ningú més miri la pantalla.",iam:"Soc jo",vote:"Vota en secret",self:"Et pots votar a tu mateix.",ready:"Tots heu votat",show:"Destapar",winner:"El grup assenyala",tie:"Empat! Us assenyalen a",defend:"Té 30 segons per defensar-se.",defendN:"Teniu 30 segons per defensar-vos.",who:"Veure qui ha votat qui",next:"Següent ronda",end:"Veure el resultat final",final:"El rànquing de la vergonya",again:"Tornar a jugar",quit:"Sortir",quitQ:"Segur que vols sortir de la partida?",round:"Ronda",votes:"vots",dup:"Aquest nom ja hi és",adult:"Preguntes pensades per a adults. Ningú està obligat a explicar res."},
+es:{title:["¿Quién es más","probable?"],stem:"¿Quién es más probable que…",tag:"El juego que delata a tus amigos. Pasaos el móvil, votad en secreto y que arda todo.",players:"Jugadores (de 3 a 12)",pname:"Nombre",add:"Añadir",level:"Nivel",levels:["Suave","Picante","Sin filtros"],rounds:"Rondas",start:"Empezar",pass:"Pasa el móvil a",only:"Que nadie más mire la pantalla.",iam:"Soy yo",vote:"Vota en secreto",self:"Puedes votarte a ti mismo.",ready:"Todos habéis votado",show:"Destapar",winner:"El grupo señala a",tie:"¡Empate! Os señalan a",defend:"Tiene 30 segundos para defenderse.",defendN:"Tenéis 30 segundos para defenderos.",who:"Ver quién ha votado a quién",next:"Siguiente ronda",end:"Ver el resultado final",final:"El ranking de la vergüenza",again:"Volver a jugar",quit:"Salir",quitQ:"¿Seguro que quieres salir de la partida?",round:"Ronda",votes:"votos",dup:"Ese nombre ya está",adult:"Preguntas pensadas para adultos. Nadie está obligado a contar nada."}};
 
 // Cada pregunta: [català, castellà]. Completa "Qui és més probable que…"
 const Q=[[
@@ -118,7 +112,7 @@ const Q=[[
 const $=document.getElementById('app');
 const load=()=>{try{return JSON.parse(localStorage.getItem('qemp'))||{}}catch(e){return{}}};
 const saved=load();
-const S={lang:saved.lang||((navigator.language||'').startsWith('es')?'es':'ca'),players:saved.players||[],level:saved.level??1,rounds:saved.rounds||10,me:saved.me||'',mode:saved.mode||'one'};
+const S={lang:saved.lang||((navigator.language||'').startsWith('es')?'es':'ca'),players:saved.players||[],level:saved.level??1,rounds:saved.rounds||10};
 const save=()=>{try{localStorage.setItem('qemp',JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const t=()=>T[S.lang];
@@ -146,36 +140,22 @@ const whoList=pairs=>pairs.map(([a,b])=>`${esc(a)} → <b>${esc(b)}</b>`).join('
 let msg='';
 function home(){
   repaint=home;
-  const L=t(),invite=new URLSearchParams(location.search).get('sala');
-  if(invite)S.mode='room';
-  const head=`${opts('lang',[['ca','Català'],['es','Castellano']],S.lang)}
+  const L=t();
+  view(`${opts('lang',[['ca','Català'],['es','Castellano']],S.lang)}
   <h1>${L.title[0]}<span>${L.title[1]}</span></h1><p>${L.tag}</p>
-  ${opts('mode',[['one',L.one],['room',L.room]],S.mode)}`;
-  const err=msg?`<p style="color:var(--acid)">${L[msg]}</p>`:'';
-  const acts={lang,mode:m=>{S.mode=m;msg='';if(m==='one')history.replaceState(0,'',location.pathname);save();home()},level:v=>{S.level=+v;save();home()},rounds:v=>{S.rounds=+v;save();home()}};
-  if(S.mode==='one'){
-    view(`${head}<b>${L.players}</b>
-    <form class="row" id="f"><input id="n" maxlength="14" placeholder="${L.pname}" autocomplete="off"><button style="flex:0 0 auto">${L.add}</button></form>${err}
-    <div class="chips">${S.players.map((p,i)=>`<button data-a="del" data-v="${i}">${esc(p)} ✕</button>`).join('')}</div>
-    ${settings()}<div class="push"><button class="main" data-a="start" ${S.players.length<3?'disabled':''}>${L.start}</button><p class="mut">${L.adult}</p></div>`,
-    {...acts,del:v=>{S.players.splice(+v,1);save();home()},start:startLocal});
-    document.getElementById('f').onsubmit=e=>{
-      e.preventDefault();
-      const v=document.getElementById('n').value.trim();
-      if(!v||S.players.length>=12)return;
-      if(S.players.some(p=>p.toLowerCase()===v.toLowerCase())){msg='dup';return home()}
-      msg='';S.players.push(v);save();home();document.getElementById('n').focus();
-    };
-  }else if(!window.FIREBASE_CONFIG){
-    view(`${head}<p style="color:var(--acid)">${L.nocfg}</p>`,acts);
-  }else{
-    view(`${head}<input id="me" maxlength="14" placeholder="${L.name}" value="${esc(S.me)}" autocomplete="off">${err}
-    ${invite?'':`${settings()}<button class="main" data-a="create">${L.create}</button><p class="mut">${L.or}</p>`}
-    <div class="row"><input id="c" maxlength="4" placeholder="${L.code}" value="${esc(invite||'')}" autocapitalize="characters" autocomplete="off"><button class="${invite?'main':''}" data-a="join">${L.join}</button></div>
-    <p class="mut">${L.adult}</p>`,
-    {...acts,create:()=>enter(null),join:()=>enter(document.getElementById('c').value.trim().toUpperCase())});
-    document.getElementById('me').oninput=e=>{S.me=e.target.value;save()};
-  }
+  <b>${L.players}</b>
+  <form class="row" id="f"><input id="n" maxlength="14" placeholder="${L.pname}" autocomplete="off"><button style="flex:0 0 auto">${L.add}</button></form>
+  ${msg?`<p style="color:var(--acid)">${L[msg]}</p>`:''}
+  <div class="chips">${S.players.map((p,i)=>`<button data-a="del" data-v="${i}">${esc(p)} ✕</button>`).join('')}</div>
+  ${settings()}<div class="push"><button class="main" data-a="start" ${S.players.length<3?'disabled':''}>${L.start}</button><p class="mut">${L.adult}</p></div>`,
+  {lang,level:v=>{S.level=+v;save();home()},rounds:v=>{S.rounds=+v;save();home()},del:v=>{S.players.splice(+v,1);save();home()},start:startLocal});
+  document.getElementById('f').onsubmit=e=>{
+    e.preventDefault();
+    const v=document.getElementById('n').value.trim();
+    if(!v||S.players.length>=12)return;
+    if(S.players.some(p=>p.toLowerCase()===v.toLowerCase())){msg='dup';return home()}
+    msg='';S.players.push(v);save();home();document.getElementById('n').focus();
+  };
 }
 
 /* ---------- Un sol mòbil ---------- */
@@ -214,140 +194,7 @@ function final(){
   view(`${ranking(S.players.map((p,i)=>[p,G.total[i]]))}<div class="push"><button class="main" data-a="a">${t().again}</button></div>`,{a:home});
 }
 
-/* ---------- Sala online ---------- */
-let fb,R;
-async function connect(){
-  if(fb)return fb;
-  const [A,U,D]=await Promise.all(['firebase-app.js','firebase-auth.js','firebase-database.js'].map(f=>import(FB+f)));
-  const app=A.initializeApp(window.FIREBASE_CONFIG),db=D.getDatabase(app);
-  const {user}=await U.signInAnonymously(U.getAuth(app));
-  const r=p=>p?D.ref(db,p):D.ref(db);
-  return fb={uid:user.uid,now:D.serverTimestamp,
-    get:async p=>(await D.get(r(p))).val(),
-    update:o=>D.update(r(),o),
-    on:(p,cb)=>D.onValue(r(p),s=>cb(s.val()),e=>console.warn(p,e.message))};
-}
-let busy=false;
-async function enter(code){
-  if(busy)return;
-  const name=S.me.trim();
-  if(!name){msg='noname';return home()}
-  busy=true;msg='';
-  try{
-    const net=await connect();
-    if(code===null){
-      const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ';
-      do{code=Array.from({length:4},()=>ABC[Math.random()*ABC.length|0]).join('')}while(await net.get(`rooms/${code}/host`));
-      const p=`rooms/${code}/`;
-      await net.update({[p+'host']:net.uid,[p+'players/'+net.uid]:{name,at:net.now()},[p+'state']:{phase:'lobby',game:0,level:S.level}});
-    }else{
-      if(!/^[A-Z]{4}$/.test(code)||!await net.get(`rooms/${code}/host`)){msg='noroom';return home()}
-      const players=await net.get(`rooms/${code}/players`)||{};
-      if(!players[net.uid]){
-        const list=Object.values(players);
-        if(list.length>=12){msg='full';return home()}
-        if(list.some(p=>p.name.toLowerCase()===name.toLowerCase())){msg='dup';return home()}
-        await net.update({[`rooms/${code}/players/${net.uid}`]:{name,at:net.now()}});
-      }
-    }
-    await openRoom(code);
-  }catch(e){console.error(e);msg='err';home()}
-  finally{busy=false}
-}
-async function openRoom(code){
-  const net=await connect(),p=`rooms/${code}/`;
-  R={code,p,host:await net.get(p+'host'),players:{},state:null,done:{},votes:null,rk:null,vrk:null,subs:[],offs:[],sent:null,who:false,joined:false};
-  history.replaceState(0,'','?sala='+code);
-  const me=R;
-  me.subs.push(net.on(p+'players',v=>{if(R!==me)return;me.players=v||{};
-    if(me.players[net.uid])me.joined=true;else if(me.joined)return leave(false);
-    paint()}));
-  me.subs.push(net.on(p+'state',v=>{if(R!==me)return;me.state=v;follow();paint()}));
-}
-// Subscriu als vots de la ronda actual
-function follow(){
-  const me=R,s=me.state;if(!s)return;
-  if(s.rk&&s.rk!==me.rk){
-    me.offs.forEach(f=>f());me.offs=[];me.rk=s.rk;me.done={};me.votes=null;me.vrk=null;me.who=false;
-    me.offs.push(fb.on(me.p+'done/'+s.rk,v=>{if(R===me&&me.rk===s.rk){me.done=v||{};paint()}}));
-  }
-  if(s.phase==='reveal'&&me.vrk!==s.rk){
-    me.vrk=s.rk;if(navigator.vibrate)navigator.vibrate([80,60,200]);
-    me.offs.push(fb.on(me.p+'votes/'+s.rk,v=>{if(R===me&&me.rk===s.rk){me.votes=v||{};paint()}}));
-  }
-}
-async function leave(remove=true){
-  const me=R;R=null;
-  [...me.subs,...me.offs].forEach(f=>f());
-  history.replaceState(0,'',location.pathname);
-  home();
-  if(remove&&me.host!==fb.uid)await fb.update({[me.p+'players/'+fb.uid]:null}).catch(()=>{});
-}
-const roster=()=>Object.entries(R.players).sort((a,b)=>a[1].at-b[1].at).map(([id,p])=>[id,p.name]);
-const nameOf=id=>R.players[id]?.name||'?';
-const write=o=>fb.update(Object.fromEntries(Object.entries(o).map(([k,v])=>[R.p+k,v]))).catch(e=>{console.error(e);alert(t().err)});
-function newGame(){
-  const game=(R.state.game||0)+1;
-  write({state:{phase:'vote',game,i:0,rk:game+'-0',level:S.level,deck:deck()}});
-}
-function paint(){
-  const me=R,s=me&&me.state;if(!s)return;
-  repaint=paint;
-  const L=t(),host=me.host===fb.uid,list=roster();
-  const acts={swap:()=>lang(S.lang==='ca'?'es':'ca'),quit:()=>{if(confirm(host?L.quitHost:L.quitQ))leave()}};
-  const counts=()=>{const v=Object.values(me.votes||{});return list.map(([id,n])=>[n,v.filter(x=>x===id).length])};
-  if(s.phase==='lobby'){
-    const url=location.origin+location.pathname+'?sala='+me.code;
-    view(`<div class="between"><b class="mut">${L.code}</b><span><button class="small" data-a="swap">${S.lang==='ca'?'ES':'CA'}</button> <button class="small" data-a="quit">${L.quit}</button></span></div>
-    <div class="big code">${me.code}</div><div id="qr"></div><button data-a="share">${L.share}</button>
-    <b>${L.inroom} (${list.length}/12)</b><div class="chips">${list.map(([id,n])=>host&&id!==fb.uid?`<button data-a="kick" data-v="${id}">${esc(n)} ✕</button>`:`<span>${esc(n)}</span>`).join('')}</div>
-    ${host?settings():''}
-    <div class="push">${host?`<button class="main" data-a="start" ${list.length<3?'disabled':''}>${L.start}</button>${list.length<3?`<p class="mut">${L.need}</p>`:''}`:`<p>${L.waithost}</p>`}</div>`,
-    {...acts,
-      share:async()=>{try{if(navigator.share)await navigator.share({url,title:L.title.join(' ')});else{await navigator.clipboard.writeText(url);alert(L.copied)}}catch(e){}},
-      kick:id=>write({['players/'+id]:null}),
-      level:v=>{S.level=+v;save();write({'state':{...s,level:S.level}});paint()},
-      rounds:v=>{S.rounds=+v;save();paint()},
-      start:newGame});
-    if(window.QRCode)new QRCode(document.getElementById('qr'),{text:url,width:160,height:160});
-    return;
-  }
-  if(s.phase==='final'){
-    view(`${ranking(list.map(([id,n])=>[n,(s.totals||{})[id]||0]))}<div class="push">${host?`<button class="main" data-a="a">${L.again}</button>`:`<p>${L.waithost}</p>`}<button data-a="quit">${L.quit}</button></div>`,
-    {...acts,a:()=>write({state:{phase:'lobby',game:s.game,level:s.level}})});
-    return;
-  }
-  const n=s.deck.length,last=s.i===n-1,head=header(s.i,n,' · '+me.code),q=card(s.level,s.deck[s.i]);
-  if(s.phase==='vote'){
-    const voted=me.done[fb.uid]||me.sent===s.rk,num=list.filter(([id])=>me.done[id]).length;
-    view(`${head}${q}
-    ${voted?`<div class="center"><p>${L.voted}</p></div>`:`<p><b>${L.vote}.</b> <span class="mut">${L.self}</span></p><div class="grid">${list.map(([id,x])=>`<button data-a="v" data-v="${id}">${esc(x)}</button>`).join('')}</div>`}
-    <div class="chips">${list.map(([id,x])=>`<span class="${me.done[id]?'done':''}">${esc(x)}</span>`).join('')}</div>
-    <div class="push">${host?`<button class="${num===list.length?'main':''}" data-a="show" ${num?'':'disabled'}>${num===list.length?L.show:L.force} (${num}/${list.length})</button>`:''}</div>`,
-    {...acts,
-      v:id=>{me.sent=s.rk;write({[`votes/${s.rk}/${fb.uid}`]:id,[`done/${s.rk}/${fb.uid}`]:true});paint()},
-      show:()=>write({'state':{...s,phase:'reveal'}})});
-    return;
-  }
-  if(!me.votes){view(`${head}${q}`,acts);return}
-  const items=counts(),pairs=Object.entries(me.votes).map(([a,b])=>[nameOf(a),nameOf(b)]);
-  view(`${head}${q}${verdict(items)}<div class="mut">${me.who?whoList(pairs):''}</div>
-  <div class="push"><button data-a="who">${L.who}</button>${host?`<button class="main" data-a="n">${last?L.end:L.next}</button>`:`<p>${L.waitnext}</p>`}</div>`,
-  {...acts,who:()=>{me.who=true;paint()},
-    n:()=>{
-      const totals={...(s.totals||{})};
-      Object.values(me.votes).forEach(id=>totals[id]=(totals[id]||0)+1);
-      write({state:last?{...s,phase:'final',totals}:{...s,phase:'vote',i:s.i+1,rk:s.game+'-'+(s.i+1),totals}});
-    }});
-}
-
-/* ---------- Arrencada ---------- */
 home();
-(async()=>{
-  const code=(new URLSearchParams(location.search).get('sala')||'').toUpperCase();
-  if(!window.FIREBASE_CONFIG||!/^[A-Z]{4}$/.test(code))return;
-  try{const net=await connect();if(await net.get(`rooms/${code}/players/${net.uid}`))await openRoom(code)}catch(e){console.error(e)}
-})();
 </script>
 </body>
 </html>
