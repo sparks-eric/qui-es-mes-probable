@@ -39,14 +39,33 @@ input{width:100%;min-width:0;background:transparent;border:2px solid var(--mut);
 .big{color:var(--acid);font-size:clamp(2.2rem,12vw,3.6rem);line-height:1;font-weight:800;text-transform:uppercase;overflow-wrap:anywhere}
 .big span{display:block;white-space:nowrap;overflow:hidden;padding:.08em 0}
 .center{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;text-align:center}
+.cols{flex:1;display:flex;flex-direction:column;gap:14px}
+.col{display:flex;flex-direction:column;gap:14px}
+.col:last-child{flex:1}
+@media (min-width:860px),(orientation:landscape) and (min-width:700px){
+#app{max-width:1080px;padding:32px 40px;gap:24px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-content:center;align-items:center}
+h1{font-size:calc((min(100vw,1080px) - 136px) / 20.8)}
+h2{font-size:2.1rem}
+.card{padding:36px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}
+.push{margin-top:12px}
+}
+@media (orientation:landscape) and (max-height:500px){
+#app{padding:12px 24px;gap:12px}
+.card{padding:20px}
+h2{font-size:1.4rem}
+.grid button{min-height:48px;padding:8px}
+}
+@media (hover:hover){button:not(:disabled):hover{box-shadow:0 0 0 2px var(--acid)}}
 </style>
 </head>
 <body>
 <main id="app"></main>
 <script>
 const T={
-ca:{title:["Qui és més","probable?"],stem:"Qui és més probable que…",tag:"El joc que delata els teus amics. Passeu-vos el mòbil, voteu en secret i que peti tot.",players:"Jugadors (de 3 a 12)",pname:"Nom",add:"Afegir",level:"Nivell",levels:["Suau","Picant","Sense filtres"],rounds:"Rondes",start:"Començar",pass:"Passa el mòbil a",only:"Que ningú més miri la pantalla.",iam:"Soc jo",vote:"Vota en secret",self:"Et pots votar a tu mateix.",ready:"Tots heu votat",show:"Destapar",winner:"El grup assenyala",tie:"Empat! Us assenyalen a",defend:"Té 30 segons per defensar-se.",defendN:"Teniu 30 segons per defensar-vos.",who:"Veure qui ha votat qui",next:"Següent ronda",end:"Veure el resultat final",final:"El rànquing de la vergonya",again:"Tornar a jugar",quit:"Sortir",quitQ:"Segur que vols sortir de la partida?",round:"Ronda",votes:"vots",dup:"Aquest nom ja hi és",adult:"Preguntes pensades per a adults. Ningú està obligat a explicar res."},
-es:{title:["¿Quién es más","probable?"],stem:"¿Quién es más probable que…",tag:"El juego que delata a tus amigos. Pasaos el móvil, votad en secreto y que arda todo.",players:"Jugadores (de 3 a 12)",pname:"Nombre",add:"Añadir",level:"Nivel",levels:["Suave","Picante","Sin filtros"],rounds:"Rondas",start:"Empezar",pass:"Pasa el móvil a",only:"Que nadie más mire la pantalla.",iam:"Soy yo",vote:"Vota en secreto",self:"Puedes votarte a ti mismo.",ready:"Todos habéis votado",show:"Destapar",winner:"El grupo señala a",tie:"¡Empate! Os señalan a",defend:"Tiene 30 segundos para defenderse.",defendN:"Tenéis 30 segundos para defenderos.",who:"Ver quién ha votado a quién",next:"Siguiente ronda",end:"Ver el resultado final",final:"El ranking de la vergüenza",again:"Volver a jugar",quit:"Salir",quitQ:"¿Seguro que quieres salir de la partida?",round:"Ronda",votes:"votos",dup:"Ese nombre ya está",adult:"Preguntas pensadas para adultos. Nadie está obligado a contar nada."}};
+ca:{title:["Qui és més","probable?"],stem:"Qui és més probable que…",tag:"El joc que delata els teus amics. Voteu i que peti tot.",players:"Jugadors (de 3 a 12)",pname:"Nom",add:"Afegir",level:"Nivell",levels:["Suau","Picant","Sense filtres"],rounds:"Rondes",start:"Començar",pass:"Li toca a",only:"Que ningú més miri la pantalla.",iam:"Soc jo",vote:"Vota en secret",self:"Et pots votar a tu mateix.",ready:"Tots heu votat",show:"Destapar",winner:"El grup assenyala",tie:"Empat! Us assenyalen a",defend:"Té 30 segons per defensar-se.",defendN:"Teniu 30 segons per defensar-vos.",who:"Veure qui ha votat qui",next:"Següent ronda",end:"Veure el resultat final",final:"El rànquing de la vergonya",again:"Tornar a jugar",quit:"Sortir",quitQ:"Segur que vols sortir de la partida?",round:"Ronda",votes:"vots",mode:"Votació",modes:["Secreta","Ràpida"],hints:["Cadascú vota d'amagat, per torns.","Assenyaleu tots alhora i marqueu qui ha guanyat."],quick:"Compteu fins a 3 i assenyaleu tots alhora.",pick:"Toca qui s'endú més dits (més d'un si hi ha empat).",of:"de",rondes:"rondes",dup:"Aquest nom ja hi és",adult:"Preguntes pensades per a adults. Ningú està obligat a explicar res."},
+es:{title:["¿Quién es más","probable?"],stem:"¿Quién es más probable que…",tag:"El juego que delata a tus amigos. Votad y que arda todo.",players:"Jugadores (de 3 a 12)",pname:"Nombre",add:"Añadir",level:"Nivel",levels:["Suave","Picante","Sin filtros"],rounds:"Rondas",start:"Empezar",pass:"Le toca a",only:"Que nadie más mire la pantalla.",iam:"Soy yo",vote:"Vota en secreto",self:"Puedes votarte a ti mismo.",ready:"Todos habéis votado",show:"Destapar",winner:"El grupo señala a",tie:"¡Empate! Os señalan a",defend:"Tiene 30 segundos para defenderse.",defendN:"Tenéis 30 segundos para defenderos.",who:"Ver quién ha votado a quién",next:"Siguiente ronda",end:"Ver el resultado final",final:"El ranking de la vergüenza",again:"Volver a jugar",quit:"Salir",quitQ:"¿Seguro que quieres salir de la partida?",round:"Ronda",votes:"votos",mode:"Votación",modes:["Secreta","Rápida"],hints:["Cada uno vota a escondidas, por turnos.","Señalad todos a la vez y marcad quién ha ganado."],quick:"Contad hasta 3 y señalad todos a la vez.",pick:"Toca quién se lleva más dedos (más de uno si hay empate).",of:"de",rondes:"rondas",dup:"Ese nombre ya está",adult:"Preguntas pensadas para adultos. Nadie está obligado a contar nada."}};
 
 // Cada pregunta: [català, castellà]. Completa "Qui és més probable que…"
 const Q=[[
@@ -113,17 +132,18 @@ const Q=[[
 const $=document.getElementById('app');
 const load=()=>{try{return JSON.parse(localStorage.getItem('qemp'))||{}}catch(e){return{}}};
 const saved=load();
-const S={lang:saved.lang||((navigator.language||'').startsWith('es')?'es':'ca'),players:saved.players||[],level:saved.level??1,rounds:saved.rounds||10};
+const S={lang:saved.lang||((navigator.language||'').startsWith('es')?'es':'ca'),players:saved.players||[],level:saved.level??1,rounds:saved.rounds||10,vote:saved.vote==='quick'?'quick':'secret'};
 const save=()=>{try{localStorage.setItem('qemp',JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const t=()=>T[S.lang];
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const deck=()=>shuffle(Q[S.level].map((_,i)=>i)).slice(0,S.rounds);
 
-let repaint=()=>{};
+let repaint=()=>{},shown;
 function view(html,acts={}){
   document.documentElement.lang=S.lang;document.title=t().title.join(' ');
   $.innerHTML=html;
+  if(shown!==repaint){shown=repaint;window.scrollTo(0,0)}
   // encongeix els noms llargs perquè no es parteixin
   $.querySelectorAll('.big span').forEach(e=>{let px=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&px>10)e.style.fontSize=--px+'px'});
   $.onclick=e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)acts[b.dataset.a](b.dataset.v)};
@@ -137,7 +157,8 @@ const bars=items=>{const max=Math.max(...items.map(x=>x[1]));return items.filter
 const top1=items=>{const max=Math.max(...items.map(x=>x[1]));return items.filter(x=>x[1]===max).map(x=>x[0])};
 const names=l=>l.map(x=>`<span>${esc(x)}</span>`).join('');
 const verdict=items=>{const w=top1(items);return `<p>${w.length>1?t().tie:t().winner}</p><div class="big">${names(w)}</div><p>${w.length>1?t().defendN:t().defend}</p>${bars(items)}`};
-const ranking=items=>`<h2>${t().final}</h2><div class="big">${names(top1(items))}</div><p class="mut">${Math.max(...items.map(x=>x[1]))} ${t().votes}</p>${bars(items)}`;
+const winners=(items,unit)=>`<h2>${t().final}</h2><div class="big">${names(top1(items))}</div><p class="mut">${unit(Math.max(...items.map(x=>x[1])))}</p>`;
+const layout=(head,left,right)=>`${head}<div class="cols"><div class="col">${left}</div><div class="col">${right}</div></div>`;
 const whoList=pairs=>pairs.map(([a,b])=>`${esc(a)} → <b>${esc(b)}</b>`).join('<br>');
 
 /* ---------- Inici ---------- */
@@ -145,14 +166,14 @@ let msg='';
 function home(){
   repaint=home;
   const L=t();
-  view(`${opts('lang',[['ca','Català'],['es','Castellano']],S.lang)}
-  <h1>${L.title[0]}<span>${L.title[1]}</span></h1><p>${L.tag}</p>
-  <b>${L.players}</b>
+  view(layout('',`${opts('lang',[['ca','Català'],['es','Castellano']],S.lang)}
+  <h1>${L.title[0]}<span>${L.title[1]}</span></h1><p>${L.tag}</p>`,`<b>${L.players}</b>
   <form class="row" id="f"><input id="n" maxlength="14" placeholder="${L.pname}" autocomplete="off"><button style="flex:0 0 auto">${L.add}</button></form>
   ${msg?`<p style="color:var(--acid)">${L[msg]}</p>`:''}
   <div class="chips">${S.players.map((p,i)=>`<button data-a="del" data-v="${i}">${esc(p)} ✕</button>`).join('')}</div>
-  ${settings()}<div class="push"><button class="main" data-a="start" ${S.players.length<3?'disabled':''}>${L.start}</button><p class="mut">${L.adult}</p></div>`,
-  {lang,level:v=>{S.level=+v;save();home()},rounds:v=>{S.rounds=+v;save();home()},del:v=>{S.players.splice(+v,1);save();home()},start:startLocal});
+  ${settings()}<b>${L.mode}</b>${opts('vote',[['secret',L.modes[0]],['quick',L.modes[1]]],S.vote)}<p class="mut">${L.hints[S.vote==='quick'?1:0]}</p>
+  <div class="push"><button class="main" data-a="start" ${S.players.length<3?'disabled':''}>${L.start}</button><p class="mut">${L.adult}</p></div>`),
+  {lang,vote:v=>{S.vote=v;save();home()},level:v=>{S.level=+v;save();home()},rounds:v=>{S.rounds=+v;save();home()},del:v=>{S.players.splice(+v,1);save();home()},start:startLocal});
   document.getElementById('f').onsubmit=e=>{
     e.preventDefault();
     const v=document.getElementById('n').value.trim();
@@ -162,40 +183,58 @@ function home(){
   };
 }
 
-/* ---------- Un sol mòbil ---------- */
+/* ---------- Partida ---------- */
 let G;
-function startLocal(){G={deck:deck(),i:0,total:S.players.map(()=>0)};round()}
-function round(){G.votes=[];handover()}
+function startLocal(){G={deck:deck(),i:0,total:S.players.map(()=>0),quick:S.vote==='quick'};round()}
+function round(){G.votes=[];G.pick=new Set();G.quick?quick():handover()}
 const localActs=a=>({...a,swap:()=>lang(S.lang==='ca'?'es':'ca'),quit:()=>{if(confirm(t().quitQ))home()}});
+const head=()=>header(G.i,G.deck.length);
+const question=()=>card(S.level,G.deck[G.i]);
+const isLast=()=>G.i===G.deck.length-1;
+function advance(){if(isLast())return final();G.i++;window.scrollTo(0,0);round()}
+const nextButton=(off='')=>`<button class="main" data-a="n" ${off}>${isLast()?t().end:t().next}</button>`;
+// Votació ràpida: s'assenyala en veu alta i només es marca qui guanya
+function quick(){
+  repaint=quick;
+  const L=t();
+  view(layout(head(),question(),`<p><b>${L.quick}</b></p><p class="mut">${L.pick}</p>
+  <div class="grid">${S.players.map((p,i)=>`<button data-a="p" data-v="${i}" class="${G.pick.has(i)?'on':''}" aria-pressed="${G.pick.has(i)}">${esc(p)}</button>`).join('')}</div>
+  <div class="push">${nextButton(G.pick.size?'':'disabled')}</div>`),
+  localActs({p:v=>{G.pick.has(+v)?G.pick.delete(+v):G.pick.add(+v);quick()},n:()=>{G.pick.forEach(i=>G.total[i]++);advance()}}));
+}
+// Votació secreta: per torns
 function handover(){
   repaint=handover;
   const L=t();
-  view(`${header(G.i,G.deck.length)}<div class="center"><p>${L.pass}</p><div class="big">${names([S.players[G.votes.length]])}</div><p class="mut">${L.only}</p></div>
-  <button class="main" data-a="go">${L.iam}</button>`,localActs({go:voting}));
+  view(`${head()}<div class="center"><p>${L.pass}</p><div class="big">${names([S.players[G.votes.length]])}</div><p class="mut">${L.only}</p></div>
+  <div class="row"><button class="main" data-a="go">${L.iam}</button></div>`,localActs({go:voting}));
 }
 function voting(){
   repaint=voting;
   const L=t();
-  view(`${header(G.i,G.deck.length)}${card(S.level,G.deck[G.i])}<p><b>${L.vote}, ${esc(S.players[G.votes.length])}.</b> <span class="mut">${L.self}</span></p>
-  <div class="grid">${S.players.map((p,i)=>`<button data-a="v" data-v="${i}">${esc(p)}</button>`).join('')}</div>`,
+  view(layout(head(),question(),`<p><b>${L.vote}, ${esc(S.players[G.votes.length])}.</b> <span class="mut">${L.self}</span></p>
+  <div class="grid">${S.players.map((p,i)=>`<button data-a="v" data-v="${i}">${esc(p)}</button>`).join('')}</div>`),
   localActs({v:i=>{G.votes.push(+i);G.votes.length<S.players.length?handover():suspense()}}));
 }
 function suspense(){
   repaint=suspense;
-  view(`${header(G.i,G.deck.length)}<div class="center"><div class="big">${t().ready}</div></div>${card(S.level,G.deck[G.i])}
-  <button class="main" data-a="s">${t().show}</button>`,localActs({s:()=>{if(navigator.vibrate)navigator.vibrate([80,60,200]);results()}}));
+  view(layout(head(),`<div class="center"><div class="big">${t().ready}</div></div>`,`${question()}
+  <div class="push"><button class="main" data-a="s">${t().show}</button></div>`),
+  localActs({s:()=>{if(navigator.vibrate)navigator.vibrate([80,60,200]);results()}}));
 }
 function results(){
   repaint=results;
-  const L=t(),items=S.players.map((p,i)=>[p,G.votes.filter(v=>v===i).length]),last=G.i===G.deck.length-1;
-  view(`${header(G.i,G.deck.length)}${card(S.level,G.deck[G.i])}${verdict(items)}<div id="who" class="mut"></div>
-  <div class="push"><button data-a="who">${L.who}</button><button class="main" data-a="n">${last?L.end:L.next}</button></div>`,
+  const L=t(),items=S.players.map((p,i)=>[p,G.votes.filter(v=>v===i).length]);
+  view(layout(head(),question(),`${verdict(items)}<div id="who" class="mut"></div>
+  <div class="push"><button data-a="who">${L.who}</button>${nextButton()}</div>`),
   localActs({who:()=>document.getElementById('who').innerHTML=whoList(G.votes.map((v,i)=>[S.players[i],S.players[v]])),
-    n:()=>{items.forEach((x,i)=>G.total[i]+=x[1]);if(last)return final();G.i++;round()}}));
+    n:()=>{items.forEach((x,i)=>G.total[i]+=x[1]);advance()}}));
 }
 function final(){
   repaint=final;
-  view(`${ranking(S.players.map((p,i)=>[p,G.total[i]]))}<div class="push"><button class="main" data-a="a">${t().again}</button></div>`,{a:home});
+  const L=t(),items=S.players.map((p,i)=>[p,G.total[i]]);
+  view(layout('',winners(items,n=>G.quick?`${n} ${L.of} ${G.deck.length} ${L.rondes}`:`${n} ${L.votes}`),
+  `${bars(items)}<div class="push"><button class="main" data-a="a">${t().again}</button></div>`),{a:home});
 }
 
 home();
